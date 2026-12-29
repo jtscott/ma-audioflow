@@ -1,0 +1,55 @@
+{
+  "manifest": {
+    "description": "Unofficial: play to the rooms of an Audioflow speaker switch as players of their own, through the one amplifier that feeds it."
+  },
+  "setup_flow": {
+    "user": {
+      "title": "Connect your Audioflow",
+      "description": "Enter the address of the switch and pick the player of the amplifier that is wired to it. Afterwards you can hide that player in its own settings. Do not disable it: the rooms play through it."
+    }
+  },
+  "config_entries": {
+    "host": {
+      "label": "Address of the switch",
+      "description": "The IP address or hostname of the Audioflow, such as 192.168.1.50."
+    },
+    "amp_player": {
+      "label": "Amplifier",
+      "description": "The Music Assistant player that is wired to the input of the Audioflow."
+    },
+    "when_another_room_plays": {
+      "label": "Starting music in a second room",
+      "description": "One amplifier can only play one thing at a time. This is what happens when you start music in a room while another room is playing. To add a room to what is playing, group it.",
+      "options": {
+        "take_over": "The new room takes over",
+        "both": "Both rooms play the new music",
+        "refuse": "Refuse while another room is playing"
+      }
+    },
+    "room_volume": {
+      "label": "Room volume",
+      "description": "Rooms that are grouped always share one level, as they share the amplifier.",
+      "options": {
+        "per_room": "Remember a level for each room",
+        "shared": "One level for all rooms"
+      }
+    },
+    "when_amp_plays_something_else": {
+      "label": "When the amplifier plays something else",
+      "description": "What happens when you start music in a room while the amplifier plays something Music Assistant did not start, such as AirPlay, a line input or a USB drive.",
+      "options": {
+        "protect": "Leave it playing and refuse",
+        "replace": "Music takes over"
+      }
+    }
+  },
+  "errors": {
+    "cannot_connect": "No Audioflow answered at this address. Check the address and that the switch is online.",
+    "amp_unavailable": "The amplifier of the Audioflow is not available.",
+    "plays_something_else": "{0} is playing something Music Assistant did not start, such as AirPlay or a USB drive. Stop that first, or allow music to take over in the settings of the Audioflow provider.",
+    "room_is_playing": "{0} is playing, and one amplifier can only play one thing at a time.",
+    "can_not_play_now": "{0} can not play now. Try again.",
+    "no_answer": "The Audioflow does not answer. Check that it is online.",
+    "exclusive_mode": "The Audioflow is set to exclusive mode, which allows one zone at a time."
+  }
+}

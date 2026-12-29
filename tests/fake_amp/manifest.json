@@ -1,0 +1,11 @@
+{
+  "type": "player",
+  "domain": "fake_amp",
+  "stage": "alpha",
+  "name": "Fake amplifier",
+  "description": "An amplifier for the tests, that reports like a WiiM.",
+  "codeowners": ["@jtscott"],
+  "requirements": [],
+  "documentation": "https://github.com/jtscott/ma-audioflow",
+  "multi_instance": false
+}

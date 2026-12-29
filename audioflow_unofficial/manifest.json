@@ -1,0 +1,12 @@
+{
+  "type": "player",
+  "domain": "audioflow_unofficial",
+  "stage": "beta",
+  "name": "Audioflow (unofficial)",
+  "description": "Unofficial: play to the rooms of an Audioflow speaker switch as players of their own, through the one amplifier that feeds it.",
+  "codeowners": ["@jtscott"],
+  "requirements": [],
+  "documentation": "https://github.com/jtscott/ma-audioflow#readme",
+  "icon": "speaker-multiple",
+  "multi_instance": true
+}

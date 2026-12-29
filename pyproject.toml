@@ -1,0 +1,28 @@
+[project]
+name = "ma-audioflow"
+version = "0.1.0"
+description = "Audioflow speaker switches in Music Assistant (unofficial)"
+license = "Apache-2.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.uv]
+# the server loads the provider from its folder, it is never installed as a package
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+timeout = 120
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "D"]
+ignore = ["D203", "D212", "D105", "D107"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["music_assistant", "music_assistant_models"]

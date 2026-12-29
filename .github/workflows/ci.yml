@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # a new version of the server can break the provider
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests on ${{ matrix.server }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        server: ["2.11", beta, nightly]
+    env:
+      SERVER: ${{ matrix.server }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./test.sh -n 4
+      - run: ./lint.sh
+
+  # what the community catalog checks for every release
+  catalog:
+    name: Catalog checks
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: ["2.11", beta, nightly]
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: audioflow_unofficial
+      channel: ${{ matrix.channel }}

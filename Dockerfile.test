@@ -1,0 +1,5 @@
+ARG SERVER=2.11.3
+FROM ghcr.io/music-assistant/server:${SERVER}
+RUN uv pip install --python /app/venv/bin/python --no-cache pytest==9.1.1 pytest-aiohttp==1.1.1 pytest-timeout==2.4.0 pytest-xdist==3.8.0 ruff==0.16.5
+ENTRYPOINT []
+WORKDIR /work
